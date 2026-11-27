@@ -82,7 +82,7 @@ f.box=I(o.box,0,0,1e6);
 f.owned=[...new Set([...A(o.owned).filter(x=>typeof x==='string'),...f.owned])];
 for(const k in PARTS){const id=(o.ap||{})[k],p=PARTS[k].find(p=>p[0]===id);f.ap[k]=p&&(p[4]?f.owned.includes(id):f.lvl>=p[3])?id:fresh().ap[k]}
 f.wk=[0,1,2,3,4,5,6].map(i=>I(A(o.wk)[i],0,0,1e9));f.wkKey=DT.test(o.wkKey)?o.wkKey:'';f.epSeen=I(o.epSeen,0,0,99);f.pen=num(o.pen,0,0,4e12)||'';
-f.th=o.th==='light'?'light':'dark';f.on=!!o.on;f.url=typeof o.url==='string'&&/^https:\/\/[^\s"'<>]{3,190}$/.test(o.url)?o.url:'';f.uid=/^[a-z0-9]{4,24}$/.test(o.uid)?o.uid:f.uid;f.srv=o.srv==='fb'?'fb':'ntfy';f.room=/^[a-z0-9]{3,30}$/.test(o.room)?o.room:'';f.v=VER;return f}
+f.th=o.th==='light'?'light':'dark';f.on=!!o.on;f.url=typeof o.url==='string'&&/^https:\/\/[^\s"'<>]{3,190}$/.test(o.url)?o.url:'';f.uid=typeof o.uid==='string'&&/^[a-z0-9]{4,24}$/.test(o.uid)?o.uid:f.uid;f.srv=o.srv==='fb'?'fb':'ntfy';f.room=typeof o.room==='string'&&/^[a-z0-9]{3,30}$/.test(o.room)?o.room:'';f.v=VER;return f}
 let S;try{S=migrate(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=fresh()}
 let tab='p',qt='all',guild=GU[0],stop=null,selDay=day(now()),calM=new Date(),foc=null,ed=false;
 let warned=0;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned++)alert('No se pudo guardar en el navegador (¿modo privado o sin espacio?). Exportá una copia de seguridad para no perder tu progreso.')}};
